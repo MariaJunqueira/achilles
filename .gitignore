@@ -1,48 +1,5 @@
 node_modules/
-*.tgz
-.DS_Store
-.env
-.env.local
-.env.*.local
-/.claude/*
-!/.claude/settings.json
-!/.claude/hooks/
-/.playwright-cli
-/.playwright-mcp
-
-# Skill workspaces: runtime artefacts (run-<N>/ dirs, trigger-eval drafts, evidence
-# bundles). Never tracked, never shipped (skills/.npmignore).
-skills/companion-mode-workspace/
-/skills/*-workspace
-
-# Hook runtime state — recreated by harness hooks on each run, never source.
-tests/e2e/docs/.in-flight-composers.json
-tests/e2e/docs/.coverage-expansion-cycle-*.json
-tests/e2e/docs/onboarding-phase-ledger.json
-tests/e2e/docs/coverage-expansion-state.json
-tests/e2e/docs/.adversarial-findings.lock
-tests/e2e/docs/.subagent-returns/
-tests/e2e/docs/.handover-payloads/
-tests/e2e/docs/.ledger-integrity.json
-
-# Laid by Claude Code beside the plugin when it loads the adapter from this folder.
-.claude-plugin/types/
-
-# selector-development skill: local-only receipts, scope pointer, snapshots, cached convention.
-# Never committed — receipts authorize one commit each then archive locally.
-tests/e2e/.selector-development/
-/.understand-anything
-
-# Harness runtime state (run summaries, schema-guard calibration log)
-.achilles/
-
-# deck-inspection-gate sentinel — transient, written by the hook after PDF export,
-# cleared by the agent after visual inspection.
-.deck-pending-inspection
-
-# Superpowers brainstorming specs & implementation plans — never commit
-docs/superpowers/
-.superpowers/
 test-results/
-# the pack-time forwarder for hooks installed by 0.2.1 and earlier (scripts/pack-compat.mjs)
-/bin/
+.achilles/
+.env
+.tmp/

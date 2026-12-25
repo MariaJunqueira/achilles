@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Packing list</title>
+<h1>Packing list</h1>
+<form>
+  <label>Item <input name="item" autocomplete="off"></label>
+  <button>Add</button>
+</form>
+<p role="alert"></p>
+<ul></ul>
+<script>
+  // T-2 is broken on purpose: ticks are not saved unless the fixed version is served.
+  const savesTicks = __SAVES_TICKS__
+  const items = JSON.parse(localStorage.getItem('items') ?? '[]')
+  const [form, list, alert] = ['form', 'ul', '[role=alert]'].map((s) => document.querySelector(s))
+  const save = () => localStorage.setItem('items', JSON.stringify(items.map((i) => ({ name: i.name, packed: savesTicks && i.packed }))))
+  const draw = () => list.replaceChildren(...items.map((item) => {
+    const row = document.createElement('li')
+    const label = document.createElement('label')
+    const box = Object.assign(document.createElement('input'), { type: 'checkbox', checked: item.packed })
+    box.addEventListener('change', () => { item.packed = box.checked; save() })
+    label.append(box, ' ', item.name)
+    row.append(label)
+    return row
+  }))
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const name = form.item.value.trim()
+    alert.textContent = name ? '' : 'Type an item first'
+    if (!name) return
+    items.push({ name, packed: false })
+    form.reset()
+    save()
+    draw()
+  })
+  draw()
+</script>
+</html>

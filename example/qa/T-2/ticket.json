@@ -1,0 +1,5 @@
+{
+  "id": "T-2",
+  "title": "Keep packed items ticked",
+  "criteria": [{ "id": "AC1", "text": "An item I ticked is still ticked after I reload the page" }]
+}

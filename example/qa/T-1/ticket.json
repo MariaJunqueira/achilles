@@ -1,0 +1,8 @@
+{
+  "id": "T-1",
+  "title": "Add an item to the list",
+  "criteria": [
+    { "id": "AC1", "text": "An item I add shows up in the list" },
+    { "id": "AC2", "text": "Adding nothing shows a message that asks for an item" }
+  ]
+}

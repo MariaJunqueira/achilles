@@ -1,11 +1,6 @@
 {
-  "name": "achilles",
-  "version": "0.3.1",
-  "description": "Autonomous QA methodology for Claude Code: delegate_qa and /achilles hand a task to the Achilles orchestrator, which dispatches inspector, author, reviewer, reproducer and doc-writer experts and hands back one verdict.",
-  "author": { "name": "Umut Ay Bora" },
-  "repository": "https://github.com/civitas-cerebrum/achilles",
-  "license": "MIT",
-  "keywords": ["qa", "playwright", "testing", "agent-skills"],
-  "hooks": "./claude-code/hooks.json",
-  "types": "./claude-code/types/index.d.ts"
+  "name": "achilles-lite",
+  "version": "0.3.1-lite.0",
+  "description": "Checks one ticket against the running app and returns one verdict.",
+  "license": "MIT"
 }
